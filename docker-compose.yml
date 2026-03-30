@@ -1,0 +1,27 @@
+services:
+  reddit-mcp-server:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: reddit-mcp-server:local
+    container_name: reddit-mcp-server
+    env_file:
+      - .env
+    environment:
+      MCP_HOST: 0.0.0.0
+      MCP_PORT: ${MCP_PORT:-8000}
+    ports:
+      - "${MCP_PORT:-8000}:${MCP_PORT:-8000}"
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "python",
+          "-c",
+          "import os,sys,urllib.request,urllib.error; port=os.getenv('MCP_PORT','8000'); req=urllib.request.Request(f'http://127.0.0.1:{port}/messages/', method='GET');\ntry:\n urllib.request.urlopen(req, timeout=3); sys.exit(0)\nexcept urllib.error.HTTPError as e:\n sys.exit(0 if e.code in (400,404,405) else 1)\nexcept Exception:\n sys.exit(1)",
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+    restart: unless-stopped

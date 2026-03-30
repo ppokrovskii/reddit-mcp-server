@@ -1,0 +1,20 @@
+---
+description: Test-first and quality gates for all code changes
+alwaysApply: true
+---
+
+# Testing and Quality Gates
+
+- For defects: write a failing automated test first, then implement the fix.
+- For new features: include tests that verify expected behavior and error cases.
+- For refactors: preserve behavior and maintain at least 80% module coverage.
+- Keep tests deterministic, fast, and focused on business behavior.
+- Run lint and tests before proposing a commit.
+
+## Test Naming Example
+
+```ts
+it("returns AUTH_REQUIRED when write token is missing", async () => {
+  // Arrange / Act / Assert
+});
+```

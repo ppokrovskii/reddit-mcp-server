@@ -1,0 +1,31 @@
+---
+description: Core principles for Reddit MCP server implementation
+alwaysApply: true
+---
+
+# MCP Server Principles
+
+- Keep tool contracts stable, explicit, and backward compatible.
+- Use a layered design: MCP tool handler -> service/use-case -> Reddit adapter.
+- Validate all external inputs before any API call.
+- Return typed errors with actionable messages; avoid generic failures.
+- Never log secrets, tokens, or full auth headers.
+
+## Good Response Shape
+
+```json
+{
+  "ok": true,
+  "data": {},
+  "meta": { "request_id": "..." }
+}
+```
+
+## Good Error Shape
+
+```json
+{
+  "ok": false,
+  "error": { "code": "RATE_LIMITED", "message": "Retry later" }
+}
+```

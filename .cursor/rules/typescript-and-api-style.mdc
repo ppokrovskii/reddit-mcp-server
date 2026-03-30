@@ -1,0 +1,21 @@
+---
+description: TypeScript and API design conventions for server code
+globs: **/*.{ts,tsx}
+alwaysApply: false
+---
+
+# TypeScript and API Style
+
+- Enable strict typing; avoid `any` unless there is a documented exception.
+- Keep functions small and single-purpose.
+- Prefer explicit interfaces/types for tool input and output contracts.
+- Map upstream errors to internal typed errors in one place.
+- Use structured logs with stable keys (`tool_name`, `request_id`, `duration_ms`).
+
+## Error Mapping Example
+
+```ts
+if (isRateLimitError(err)) {
+  throw new AppError("RATE_LIMITED", "Retry later");
+}
+```
